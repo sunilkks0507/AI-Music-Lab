@@ -15,6 +15,7 @@ const VIEWS = { learn, lab, takes, progress, tools, ear, lesson: (_, r, id) => l
 
 function show(moved = true) {
   stopAll();
+  if (moved) document.getElementById('notice').className = '';
   const [path, search = ''] = location.hash.replace(/^#\/?/, '').split('?');
   const [name, ...args] = path.split('/').map(decodeURIComponent);
   const view = VIEWS[name] ? name : 'learn';

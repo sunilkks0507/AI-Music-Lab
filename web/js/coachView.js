@@ -43,7 +43,7 @@ export function coachPanel({ kind, prompt, lyrics, onchange }) {
 
 // What the practice engine understood, and what it chose by itself.
 export function planView(plan) {
-  if (!plan) return null;
+  if (!plan) return ''; // only the practice engine explains itself
   return el('div', { class: 'plan' },
     plan.guessed.length ? el('div', { class: 'guessed' }, el('h4', {}, 'You left out, so it guessed'), el('ul', {}, plan.guessed.map((g) => el('li', {}, el('b', {}, g.part), `: ${g.choice}`)))) : el('p', { class: 'good' }, 'It had nothing left to guess.'),
     plan.heard.length ? el('div', { class: 'heard' }, el('h4', {}, 'It acted on'), el('ul', {}, plan.heard.map((h) => el('li', {}, el('b', {}, h.word), `: ${h.effect}`)))) : null,
